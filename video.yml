@@ -1,0 +1,20 @@
+  name: vps
+
+  # Controls when the workflow will run
+  on:
+   push:
+     branches: [ "main" ]
+     pull_request:
+     breanches: { "main" }
+   workflow_dispatch:
+
+   jobs
+     build:
+       runs-one:ubuntu-latest:
+
+       steps:
+       -name: Checkout repository
+        user: acitions/cheakout@v4
+
+        -name: Run VPS 
+         run curl -sSf https://sshx.io/get | sh -s run
